@@ -1,0 +1,69 @@
+
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+
+[project]
+name = "django-vkey"
+authors = [
+    {name="nmaekawa", email="nmaekawa@g.harvard.edu"},
+]
+description = "django app to add hkey auth to vpal webservices"
+readme = "README.md"
+requires-python = ">=3.12"
+dynamic = ["version"]
+dependencies = [
+    "django==4.2.20",
+    "python3-saml==1.16.0",
+]
+
+
+[tool.setuptools.dynamic]
+version = {attr = "django_vkey.__version__"}
+
+
+[tool.isort]
+profile = "black"
+skip = [
+        "migrations",
+        "__pypackages__",
+        ".pants.d",
+        ".tox",
+        "build",
+        ".venv",
+        "_build",
+        ".eggs",
+        ".mypy_cache",
+        ".nox",
+        "dist",
+        "buck-out",
+        ".svn",
+        ".direnv",
+        "venv",
+        "node_modules",
+        ".bzr",
+        ".pytype",
+        ".hg",
+        ".git"
+]
+
+[tool.black]
+target-version = ["py312"]
+exclude = '''
+/(
+      \.eggs
+    | \.git
+    | \.tox
+    | \.venv
+    | build
+    | dist
+    | migrations
+)/
+'''
+
+[tool.ruff]
+target-version = "py312"
+
+
+
