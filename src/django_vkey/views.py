@@ -78,7 +78,7 @@ def hkey_index(request, **kwargs):
         return HttpResponseRedirect(auth.login(return_to))
     else:
         del kwargs["service_view"]
-        return service_view(request, *kwargs)
+        return service_view(request, **kwargs)
 
 
 @csrf_exempt

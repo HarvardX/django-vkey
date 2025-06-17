@@ -24,7 +24,7 @@ lxml and xmlsec). These libs also require underlying os packages to be present.
 
     # using venv
     $> source venv/saml/bin/activate
-    (saml)$> pip install --no-binary lxml,xmlsec django-vkey
+    (saml)$> pip install --no-binary lxml,xmlsec git+https://github.com/HarvardX/django-vkey.git@main
 
 
 
