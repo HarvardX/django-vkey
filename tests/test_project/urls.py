@@ -17,7 +17,7 @@ Including another URLconf
 
 import os
 
-import views as sample_views
+from . import views as sample_views
 from django.conf import settings
 from django.contrib import admin
 from django.urls import path

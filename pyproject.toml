@@ -11,7 +11,7 @@ authors = [
 ]
 description = "django app to add hkey auth to vpal webservices"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.12,<3.13"
 dynamic = ["version"]
 dependencies = [
     "django==4.2.20",
@@ -19,8 +19,21 @@ dependencies = [
 ]
 
 
+[project.optional-dependencies]
+test = [
+    "pytest",
+    "pytest-django",
+]
+
+
 [tool.setuptools.dynamic]
 version = {attr = "django_vkey.__version__"}
+
+
+[tool.pytest.ini_options]
+minversion = "9.0"
+pythonpath = "."
+DJANGO_SETTINGS_MODULE="tests.test_project.settings"
 
 
 [tool.isort]
