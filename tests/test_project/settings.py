@@ -2,7 +2,6 @@
 Django settings for test_project project.
 """
 
-import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -33,6 +32,7 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = "test_project.urls"
 
+'''
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
@@ -48,6 +48,7 @@ TEMPLATES = [
         },
     },
 ]
+'''
 
 WSGI_APPLICATION = "test_project.wsgi.application"
 
@@ -79,5 +80,5 @@ SAML_FNAME_ATTR = "urn:oid:2.5.4.42"
 # depending on IdP this attribute comes as "LastName"
 SAML_LNAME_ATTR = "urn:oid:2.5.4.4"
 # path for acs, sls saml endpoints
-SAML_URL_PATH = os.environ.get("SAML_URL_PATH", "saml/")
+SAML_URL_PATH = "saml/"
 
