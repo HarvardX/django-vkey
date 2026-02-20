@@ -7,7 +7,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent
 SECRET_KEY = "django-insecure"
 DEBUG = True
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["testserver.org"]
 
 # Application definition
 INSTALLED_APPS = [
@@ -74,7 +74,7 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # django_vkey configs
 # for python3_saml config, see example at saml/settings.json and saml/advanced_settings.json
-SAML_FOLDER = BASE_DIR / "saml"
+SAML_FOLDER = str(BASE_DIR.parent / "saml")
 # depending on IdP this attribute comes as "FirstName"
 SAML_FNAME_ATTR = "urn:oid:2.5.4.42"
 # depending on IdP this attribute comes as "LastName"

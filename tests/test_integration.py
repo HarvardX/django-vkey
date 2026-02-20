@@ -13,7 +13,7 @@ User = get_user_model()
 def test_complete_login_flow(client, saml_response_builder):
     """Test complete login flow from protected page to authentication."""
     # Step 1: Try to access protected page
-    response = client.get('index/')
+    response = client.get('/index/')
 
     # Should redirect to IdP
     assert response.status_code == 302
@@ -31,10 +31,10 @@ def test_complete_login_flow(client, saml_response_builder):
 
     # Step 3: POST SAML response to ACS
     response = client.post(
-        'saml/?acs',
+        '/saml/?acs',
         {
             'SAMLResponse': saml_response,
-            'RelayState': 'index/',
+            'RelayState': '/index/',
         }
     )
 

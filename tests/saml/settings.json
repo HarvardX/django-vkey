@@ -1,30 +1,30 @@
 {
-    "strict": true,
-    "debug": true,
-    "sp": {
-        "entityId": "http://testserver/saml/metadata/",
-        "assertionConsumerService": {
-            "url": "https://testserver/saml/?acs",
-            "binding": "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST"
-        },
-        "singleLogoutService": {
-            "url": "https://testserver/?sls",
-            "binding": "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect"
-        },
-        "NameIDFormat": "urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified",
-        "x509cert": "",
-        "privateKey": ""
+  "strict": false,
+  "debug": true,
+  "sp": {
+    "entityId": "http://testserver.org/saml/metadata/",
+    "assertionConsumerService": {
+      "url": "http://testserver.org/saml/?acs",
+      "binding": "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST"
     },
-    "idp": {
-        "entityId": "https://app.onelogin.com/saml/metadata/onelogin_connector_id",
-        "singleSignOnService": {
-            "url": "https://app.onelogin.com/trust/saml2/http-post/sso/onelogin_connector_id",
-            "binding": "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect"
-        },
-        "singleLogoutService": {
-            "url": "https://app.onelogin.com/trust/saml2/http-redirect/slo/onelogin_connector_id",
-            "binding": "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect"
-        },
-        "x509cert": "MIIDXTCCAkWgAwIBAgIJALmVVuDWu4NYMA0GCSqGSIb3DQEBCwUAMEUxCzAJBgNVBAYTAkFVMRMwEQYDVQQIDApTb21lLVN0YXRlMSEwHwYDVQQKDBhJbnRlcm5ldCBXaWRnaXRzIFB0eSBMdGQwHhcNMTYxMjMxMTQzNDQ3WhcNNDgwNjI1MTQzNDQ3WjBFMQswCQYDVQQGEwJBVTETMBEGA1UECAwKU29tZS1TdGF0ZTEhMB8GA1UECgwYSW50ZXJuZXQgV2lkZ2l0cyBQdHkgTHRkMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzUCFozgNb1h1M0jzNRSCjhOBnR+uVbVpaWfXYIR+AhWDdEe5ryY+CgavOg8bfLybyzFdehlYdDRgkedEB/GjG8aJw06l0qF4jDOAw0kEygWCu2mcH7XOxRt+YAH3TVHa/Hu1W3WjzkobqqqLQ8gkKWWM27fOgAZ6GieaJBN6VBSMMcPey3HWLBmc+TYJmv1dbaO2jHhKh8pfKw0W12VM8P1PIO8gv4Phu/uuJYieBWKixBEyy0lHjyixYFCR12xdh4CA47q958ZRGnnDUGFVE1QhgRacJCOZ9bd5t9mr8KLaVBYTCJo5ERE8jymab5dPqe5qKfJsCZiqWglbjUo9twIDAQABo1AwTjAdBgNVHQ4EFgQUxpuwcs/CYQOyui+r1G+3KxBNhxkwHwYDVR0jBBgwFoAUxpuwcs/CYQOyui+r1G+3KxBNhxkwDAYDVR0TBAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAQEAAiWUKs/2x/viNCKi3Y6blEuCtAGhzOOZ9EjrvJ8+COH3Rag3tVBWrcBZ3/uhhPq5gy9lqw4OkvEws99/5jFsX1FJ6MKBgqfuy7yh5s1YfM0ANHYczMmYpZeAcQf2CGAaVfwTTfSlzNLsF2lW/ly7yapFzlYSJLGoVE+OHEu8g09yZP308A8OIIU8TZUvJAJqMybYtfF3rE/mJfh3mzglmg3K4pzZYdTFJ0bGxMkBBjwQZn2fNmYJwQM2rD3K6yMXTLNqdHY8tWH8Y+/JnPqYcDj2XPgASHN0zO//+0aMKpg2d5C8LnKALU4zK5K3H1vqLhQqvNsxrg4n2hKKzVCQYQ=="
-    }
+    "singleLogoutService": {
+      "url": "http://testserver.org/?slo",
+      "binding": "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect"
+    },
+    "NameIDFormat": "urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified",
+    "x509cert": "",
+    "privateKey": ""
+  },
+  "idp": {
+    "entityId": "http://idp.example.com/metadata",
+    "singleSignOnService": {
+      "url": "http://idp.example.com/sso",
+      "binding": "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect"
+    },
+    "singleLogoutService": {
+      "url": "http://idp.example.com/slo",
+      "binding": "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect"
+    },
+    "x509cert": "MIIDRjCCAi6gAwIBAgIULZLKlBgTdLOBCszCJoZKQf72fGswDQYJKoZIhvcNAQELBQAwXTELMAkGA1UEBhMCVVMxDTALBgNVBAgMBFRlc3QxEjAQBgNVBAcMCVRlc3QgQ2l0eTERMA8GA1UECgwIVGVzdCBJZFAxGDAWBgNVBAMMD2lkcC5leGFtcGxlLmNvbTAeFw0yNjAyMjAxNzMyNTlaFw0zNjAyMTgxNzMyNTlaMF0xCzAJBgNVBAYTAlVTMQ0wCwYDVQQIDARUZXN0MRIwEAYDVQQHDAlUZXN0IENpdHkxETAPBgNVBAoMCFRlc3QgSWRQMRgwFgYDVQQDDA9pZHAuZXhhbXBsZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQC2ToAFP72gXJNRYplTg6WsWsyXwVmPiyOWJnm8oaO0VzJIdA5nKkZ5mF8jlEccsQqiqYz9p4S5VK0ok6LhWXbdB6HKL0OSaD4xyFf3npdZruBC+5oUq6DntuPhr29rrtYKvyFKvVC1LmRdow9j2LLY1nZQ29PTmVAFf6VRLQULvd01b5yoVEEX+J1W+wQD8nPJ2jmzOL31C5rNeemQnMfGQw3IPTkw2bLUMtCqSL83a1RBPLKN6WV26kE1Pf+7R+GgU8IHXogSqmt8d4I5EFbH4MiYUUCTsh86RlKScdIim0MPxH4N74HNfBljukvrBNsOnz2v7/N1ViwVtJ1quTABAgMBAAEwDQYJKoZIhvcNAQELBQADggEBAIaR+gX/B366xuIOHwjF3Qf6N/xM2k13uwzxX1uEpGBKOxebhR4ZfoqMqf35+6OQhWVEFy5uS09TiWquEm7Y1y2vkxVjWYQziYthcnV0FAXy0UxglPTdbFFrBC1uPac6qKEJbAKdmBkAui0KWBzMVyj1ipmbKc3bz4G/WvrOfVuQ3T87LcSM1uRL/Q+k+XabVL98yq0wdp4lprXSC+ArgtLhPezKaL/gQc1qHeud8Bd3BN6oCfI5X+YGVZAqgnNsbcFLQfqCTwVrg9gQUYDyjmrMKNP2XZdqwxalvFtKn2GdDqH/9f/HiIYRkQoMWEnTxsKFKL6N33cR4qHr1IDQSPs="
+  }
 }

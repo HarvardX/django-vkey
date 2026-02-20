@@ -1,17 +1,35 @@
 
+import os
 import pytest
 import responses
 from django.contrib.auth import get_user_model
 from django.test import Client
-from tests.saml_responses import SAMLResponseBuilder
+from tests.certificates import get_test_certificates
+from tests.saml_responses import SAMLResponseBuilder, generate_saml_config
+
+
+# config django before importing models/views
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "test_project.settings")
+
 
 User = get_user_model()
+
+
+def pytest_configure(config):
+    """Generate SAML config before running tests."""
+    print("****************** PYTEST_CONFIGURE***************")
+    generate_saml_config()
 
 
 @pytest.fixture
 def client():
     """Django test client."""
-    return Client()
+    # change django client hostname, otherwise it fails
+    # url-pattern tests in saml lib
+    return Client(
+        SERVER_NAME="testserver.org",
+        headers={"http-host": "testserver.org"},
+    )
 
 
 @pytest.fixture
@@ -44,8 +62,10 @@ def request_with_session(db):
 
     request = HttpRequest()
     request.META = {
-        'SERVER_NAME': 'testserver',
+        'SERVER_NAME': "testserver.org",
         'SERVER_PORT': '80',
+        "HTTP_HOST": "testserver.org",
+        "HTTP_PORT": "80",
     }
 
     # Add session middleware
