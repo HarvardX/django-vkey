@@ -6,10 +6,10 @@ django app to add hkey auth to vpal webservices.
 
 
 
-sample_project using django-vkey
+test_project using django-vkey
 ===========
 
-To have a simple django sample_project to be behind hkey do the following:
+To have a simple django test_project to be behind hkey do the following:
 
 
 1 install django_vkey pkg
@@ -28,8 +28,10 @@ lxml and xmlsec). These libs also require underlying os packages to be present.
 
 
 
-2 add to sample_project/settings.py
+2 add to your django project installed apps
 -----------------------------------
+
+Check tests/test_project/settings.py
 
     # add django_vkey to INSTALLED_APPS
     INSTALLED_APPS = [
@@ -47,6 +49,9 @@ lxml and xmlsec). These libs also require underlying os packages to be present.
     # last name
     SAML_LNAME_ATTR = "urn:oid:2.5.4.4"
 
+    # NOTE: whatever comes in the SAML authn response as attribute "NameId" is going to
+    # be used as the id when creating a new django User.
+
 
 3 include saml urls
 -------------------
@@ -54,7 +59,7 @@ lxml and xmlsec). These libs also require underlying os packages to be present.
 Assuming the django project has a main landing page from where the user can access the
 rest of the web pages in this django project webservice. All pages protected via hkey
 require login with @login_required decorator, and urls.py look like below (check
-sample_project/sample_project/urls.py).
+tests/test_project/urls.py).
 
 For urls "index/" and "saml/", when the user is authorized, at the end of the saml auth
 workflow, the user is redirected to the sample_project landing page. From there, since
@@ -70,7 +75,7 @@ the user is authenticated and logged in, they can access other views.
             "index/",
             vkey_views.hkey_index,
 
-            # sample_project landing page
+            # test_project landing page
             {"service_view": sample_views.landing},
 
             name="index",
@@ -99,7 +104,12 @@ the user is authenticated and logged in, they can access other views.
 4 local devo
 ------------
 
-For local development we are using uv and ruff:
+For local development we are using uv and ruff. To install:
+
+- https://docs.astral.sh/uv/getting-started/installation/
+- https://docs.astral.sh/ruff/installation/
+
+Using like below:
 
     $> git clone https://github.com/HarvardX/django-vkey.git
     $> cd django-vkey
