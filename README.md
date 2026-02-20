@@ -103,8 +103,9 @@ For local development we are using uv and ruff:
 
     $> git clone https://github.com/HarvardX/django-vkey.git
     $> cd django-vkey
-    $> uv sync
-    $> uv pip list
+    $> uv sync --extra test  # includes pytest in .venv
+    $> uv pip list  # checks everything that is installed
+    $> uv run pytest tests
 
     $> ruff check --select I --fix  # instead of isort
 
