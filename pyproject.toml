@@ -11,11 +11,21 @@ authors = [
 ]
 description = "django app to add hkey auth to vpal webservices"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.12,<3.13"
 dynamic = ["version"]
 dependencies = [
-    "django==4.2.20",
+    "cryptography>=46.0.5",
+    "django>=5.2.8,<6.0",
     "python3-saml==1.16.0",
+    "signxml>=4.3.1",
+]
+
+
+[project.optional-dependencies]
+test = [
+    "pytest>=9.0.2",
+    "pytest-django>=4.12.0",
+    "responses>=0.25.8",
 ]
 
 
@@ -23,47 +33,17 @@ dependencies = [
 version = {attr = "django_vkey.__version__"}
 
 
-[tool.isort]
-profile = "black"
-skip = [
-        "migrations",
-        "__pypackages__",
-        ".pants.d",
-        ".tox",
-        "build",
-        ".venv",
-        "_build",
-        ".eggs",
-        ".mypy_cache",
-        ".nox",
-        "dist",
-        "buck-out",
-        ".svn",
-        ".direnv",
-        "venv",
-        "node_modules",
-        ".bzr",
-        ".pytype",
-        ".hg",
-        ".git"
-]
+[tool.pytest.ini_options]
+minversion = "9.0"
+pythonpath = "."
+DJANGO_SETTINGS_MODULE="tests.test_project.settings"
 
-[tool.black]
-target-version = ["py312"]
-exclude = '''
-/(
-      \.eggs
-    | \.git
-    | \.tox
-    | \.venv
-    | build
-    | dist
-    | migrations
-)/
-'''
 
 [tool.ruff]
 target-version = "py312"
+exclude = [
+    "migrations"
+]
 
 
 

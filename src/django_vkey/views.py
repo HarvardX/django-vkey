@@ -139,6 +139,8 @@ def saml(request, **kwargs):
             except Exception:
                 pass
 
+            # TODO: add function to produce a username, based on saml attributes
+            # in case we use huid, we can "scramble" it to not store it in plaintext
             username = request.session.get("samlNameId")
             service_login_user(request, username, fname=fname, lname=lname)
 
@@ -159,14 +161,17 @@ def saml(request, **kwargs):
                 errors, error_reason, not_auth_warn
             )
             logging.getLogger(__name__).error(msg)
+            return HttpResponseNotFound(msg)
+            """
             if auth.get_settings().is_debug_active():
-                raise Exception(msg)
+                raise Exception(msg)  # really? maybe send some notification not just give up!
             else:
                 return HttpResponseNotFound(
                     "errors: {}, error_reason: {}, not_auth_warn: {}".format(
                         errors, error_reason, not_auth_warn
                     )
                 )
+            """
     else:
         logging.getLogger(__name__).error(
             "saml2 unknown request({})".format(req["get_data"])
@@ -192,12 +197,13 @@ def service_login_user(request, username, fname=None, lname=None):
 def prepare_django_request(request):
     result = {
         "https": "on" if request.is_secure() else "off",
-        "http_host": (
-            request.META["HTTP_X_FORWARDED-FOR"]
-            if "HTTP_X_FORWARDED-FOR" in request.META
-            else request.META["HTTP_HOST"]
+        "http_host": request.META.get(
+            "HTTP_X_FORWARDED-FOR", request.META.get("HTTP_HOST", "testserver.org")
         ),
-        "script_name": request.META["PATH_INFO"],
+        # TODO: check that this is what we need for redirects from idc
+        # and that it's not full_path_info!
+        # "script_name": request.META.get("PATH_INFO", "/"),
+        "script_name": request.path_info,
         "get_data": request.GET.copy(),
         "post_data": request.POST.copy(),
     }
