@@ -96,7 +96,19 @@ the user is authenticated and logged in, they can access other views.
         ),
     ]
 
+4 local devo
+------------
 
+For local development we are using uv and ruff:
+
+    $> git clone https://github.com/HarvardX/django-vkey.git
+    $> cd django-vkey
+    $> uv sync
+    $> uv pip list
+
+    $> ruff check --select I --fix  # instead of isort
+
+    $> ruff format  # instead of black
 
 
 
