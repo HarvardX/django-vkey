@@ -1,4 +1,3 @@
-
 import os
 
 import pytest
@@ -36,8 +35,8 @@ def client():
 def user(db):
     """Create a regular user."""
     return User.objects.create_user(
-        username='testuser@example.com',
-        email='testuser@example.com',
+        username="testuser@example.com",
+        email="testuser@example.com",
     )
 
 
@@ -62,8 +61,8 @@ def request_with_session(db):
 
     request = HttpRequest()
     request.META = {
-        'SERVER_NAME': "testserver.org",
-        'SERVER_PORT': '80',
+        "SERVER_NAME": "testserver.org",
+        "SERVER_PORT": "80",
         "HTTP_HOST": "testserver.org",
         "HTTP_PORT": "80",
     }

@@ -15,8 +15,8 @@ INSTALLED_APPS = [
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
-    #"django.contrib.messages",
-    #"django.contrib.staticfiles",
+    # "django.contrib.messages",
+    # "django.contrib.staticfiles",
     "django_vkey",
 ]
 
@@ -24,15 +24,15 @@ MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
-    #"django.middleware.csrf.CsrfViewMiddleware",
+    # "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
-    #"django.contrib.messages.middleware.MessageMiddleware",
-    #"django.middleware.clickjacking.XFrameOptionsMiddleware",
+    # "django.contrib.messages.middleware.MessageMiddleware",
+    # "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
 ROOT_URLCONF = "test_project.urls"
 
-'''
+"""
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
@@ -48,7 +48,7 @@ TEMPLATES = [
         },
     },
 ]
-'''
+"""
 
 WSGI_APPLICATION = "test_project.wsgi.application"
 
@@ -81,4 +81,3 @@ SAML_FNAME_ATTR = "urn:oid:2.5.4.42"
 SAML_LNAME_ATTR = "urn:oid:2.5.4.4"
 # path for acs, sls saml endpoints
 SAML_URL_PATH = "saml/"
-

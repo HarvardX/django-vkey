@@ -198,12 +198,11 @@ def prepare_django_request(request):
     result = {
         "https": "on" if request.is_secure() else "off",
         "http_host": request.META.get(
-            "HTTP_X_FORWARDED-FOR",
-            request.META.get("HTTP_HOST", "testserver.org")
+            "HTTP_X_FORWARDED-FOR", request.META.get("HTTP_HOST", "testserver.org")
         ),
         # TODO: check that this is what we need for redirects from idc
         # and that it's not full_path_info!
-        #"script_name": request.META.get("PATH_INFO", "/"),
+        # "script_name": request.META.get("PATH_INFO", "/"),
         "script_name": request.path_info,
         "get_data": request.GET.copy(),
         "post_data": request.POST.copy(),
