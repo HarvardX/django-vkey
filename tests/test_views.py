@@ -1,10 +1,11 @@
 """
 Tests for django_vkey views using responses library.
 """
+from urllib.parse import urlparse
+
 import pytest
 import responses
 from django.contrib.auth import get_user_model
-from urllib.parse import parse_qs, urlparse
 
 User = get_user_model()
 
@@ -142,11 +143,10 @@ def test_saml_acs_sets_session_data(client, saml_response_builder):
     )
 
     response = client.post(
-        '/saml/?acs',
-        {
-            'SAMLResponse': saml_response,
-        }
+        '/saml/?acs', {'SAMLResponse': saml_response }
     )
+
+    assert response.status_code == 200
 
     # Check session data
     session = client.session
@@ -255,13 +255,11 @@ def test_saml_acs_clears_authn_request_id(client, saml_response_builder):
     )
 
     response = client.post(
-        '/saml/?acs',
-        {
-            'SAMLResponse': saml_response,
-        }
+        '/saml/?acs', {'SAMLResponse': saml_response }
     )
 
     # AuthNRequestID should be removed
+    assert response.status_code == 200
     assert 'AuthNRequestID' not in client.session
 
 
@@ -398,8 +396,9 @@ def test_service_login_user_without_names(request_with_session):
 @pytest.mark.django_db
 def test_service_login_user_logs_user_in(request_with_session):
     """Test service_login_user actually logs in the user."""
-    from django_vkey.views import service_login_user
     from django.contrib.auth import get_user
+
+    from django_vkey.views import service_login_user
 
     service_login_user(request_with_session, 'loggedin@example.com')
 
@@ -410,8 +409,9 @@ def test_service_login_user_logs_user_in(request_with_session):
 
 def test_prepare_django_request_with_https():
     """Test prepare_django_request correctly detects HTTPS."""
-    from django_vkey.views import prepare_django_request
     from django.test import RequestFactory
+
+    from django_vkey.views import prepare_django_request
 
     factory = RequestFactory()
     request = factory.get('/test/', secure=True)
@@ -425,8 +425,9 @@ def test_prepare_django_request_with_https():
 
 def test_prepare_django_request_with_http():
     """Test prepare_django_request correctly detects HTTP."""
-    from django_vkey.views import prepare_django_request
     from django.test import RequestFactory
+
+    from django_vkey.views import prepare_django_request
 
     factory = RequestFactory()
     request = factory.get('/test/', secure=False)
@@ -438,8 +439,9 @@ def test_prepare_django_request_with_http():
 
 def test_prepare_django_request_with_forwarded_host():
     """Test prepare_django_request uses X-Forwarded-For header."""
-    from django_vkey.views import prepare_django_request
     from django.test import RequestFactory
+
+    from django_vkey.views import prepare_django_request
 
     factory = RequestFactory()
     request = factory.get('/test/')
@@ -452,8 +454,9 @@ def test_prepare_django_request_with_forwarded_host():
 
 def test_prepare_django_request_preserves_get_post_data():
     """Test prepare_django_request preserves GET and POST data."""
-    from django_vkey.views import prepare_django_request
     from django.test import RequestFactory
+
+    from django_vkey.views import prepare_django_request
 
     factory = RequestFactory()
     request = factory.post('/test/?foo=bar', {'key': 'value'})

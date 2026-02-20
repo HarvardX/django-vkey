@@ -17,12 +17,13 @@ Including another URLconf
 
 import os
 
-from . import views as sample_views
 from django.conf import settings
 from django.contrib import admin
 from django.urls import path
 
 import django_vkey.views as vkey_views
+
+from . import views as sample_views
 
 urlpatterns = [
     path("admin/", admin.site.urls),

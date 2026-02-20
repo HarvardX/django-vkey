@@ -4,6 +4,7 @@ import json
 import os
 import uuid
 from datetime import datetime, timedelta, timezone
+
 from lxml import etree
 from signxml import XMLSigner, methods
 
@@ -324,9 +325,4 @@ def generate_saml_config():
 
     with open(os.path.join(config_dir, 'advanced_settings.json'), 'w') as f:
         json.dump(advanced_settings, f, indent=2)
-
-
-if __name__ == '__main__':
-    gnerate_saml_config()
-    print("SAML configuration generated successfully!")
 

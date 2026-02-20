@@ -1,12 +1,12 @@
 
 import os
+
 import pytest
 import responses
 from django.contrib.auth import get_user_model
 from django.test import Client
-from tests.certificates import get_test_certificates
-from tests.saml_responses import SAMLResponseBuilder, generate_saml_config
 
+from tests.saml_responses import SAMLResponseBuilder, generate_saml_config
 
 # config django before importing models/views
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "test_project.settings")
@@ -57,8 +57,8 @@ def saml_response_builder():
 @pytest.fixture
 def request_with_session(db):
     """Create a request object with a real Django session."""
-    from django.http import HttpRequest
     from django.contrib.sessions.middleware import SessionMiddleware
+    from django.http import HttpRequest
 
     request = HttpRequest()
     request.META = {
